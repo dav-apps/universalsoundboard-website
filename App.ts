@@ -21,6 +21,11 @@ export class App {
 		this.express.engine("html", ejs.renderFile)
 		this.express.set("views", path.join(__dirname, "src/pages"))
 
+		router.get("/health", (req, res) => {
+			res.set("Cache-Control", "no-store")
+			res.status(200).json({ status: "ok" })
+		})
+
 		router.use(express.static(path.join(__dirname, "src/pages")))
 		router.use(express.json())
 
